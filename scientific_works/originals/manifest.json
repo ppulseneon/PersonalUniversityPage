@@ -1,0 +1,71 @@
+[
+  {
+    "slug": "text2cad",
+    "title": "Text2CAD: Generating Sequential CAD Models from Beginner-to-Expert Level Text Prompts",
+    "html": "text2cad.html",
+    "translation": "../translations/text2cad.htm",
+    "sources": [
+      {
+        "url": "https://arxiv.org/html/2409.17106v1",
+        "sha256": "8da71c2e6c91ca06c3777105d6f322f4b2eca09230bceab679beef72c46f4745"
+      }
+    ],
+    "figures": 12
+  },
+  {
+    "slug": "ll3m",
+    "title": "LL3M: Large Language 3D Modelers",
+    "html": "ll3m.html",
+    "translation": "../translations/ll3m.htm",
+    "sources": [
+      {
+        "url": "https://arxiv.org/html/2508.08228v1",
+        "sha256": "f6cbe62b107adc252068fb0eddc7ed09b5f3ac2c7b023ebbd800f40d24b04d6e"
+      }
+    ],
+    "figures": 23
+  },
+  {
+    "slug": "brepnet",
+    "title": "BRepNet: A Topological Message Passing System for Solid Models",
+    "html": "brepnet.html",
+    "translation": "../translations/brepnet.htm",
+    "sources": [
+      {
+        "url": "https://arxiv.org/html/2104.00706v2",
+        "sha256": "afd2c36ce58eed205830f4e7cadc966ea41f1e276e514dd525a64d8c4922a9d2"
+      }
+    ],
+    "figures": 5
+  },
+  {
+    "slug": "pycatia",
+    "title": "pycatia Documentation: Installation; Getting Started",
+    "html": "pycatia.html",
+    "translation": "../translations/pycatia.htm",
+    "sources": [
+      {
+        "url": "https://pycatia.readthedocs.io/en/latest/installation.html",
+        "sha256": "68d8bbbfdf6f9ce4fc31fab7f263510d8784ce25b74cc1fec5852f9433dfcc57"
+      },
+      {
+        "url": "https://pycatia.readthedocs.io/en/latest/introduction.html",
+        "sha256": "b49b064eda02148a7e25b7e98bd2d7344f1c9bcf09eec6477362e29602fee47b"
+      }
+    ],
+    "figures": 1
+  },
+  {
+    "slug": "brepcheck",
+    "title": "BRepCheck_Analyzer Class Reference",
+    "html": "brepcheck.html",
+    "translation": "../translations/brepcheck.htm",
+    "sources": [
+      {
+        "url": "https://occt3d.com/dev/doc/refman/html/class_b_rep_check___analyzer.html",
+        "sha256": "7602747920a94e09076c04c94beb350fa6a88ff68a170da5e7a201c10ee7363b"
+      }
+    ],
+    "figures": 0
+  }
+]

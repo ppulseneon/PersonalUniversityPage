@@ -1,0 +1,49 @@
+/* Imported originals share the full-paper layout and render MathML natively. */
+.original-page article { min-width: 0; }
+.original-page article img { display: block; max-width: 100%; height: auto; margin: 16px auto; }
+.original-page article figure { margin: 24px 15px; }
+.original-page article figcaption { font-size: 16px; line-height: 1.6; text-align: left; }
+.original-page article h2, .original-page article h3,
+.original-page article h4 { text-indent: 0; text-align: left; scroll-margin-top: 24px; }
+.original-page article li { line-height: 1.7; margin-bottom: 8px; }
+.original-page .ltx_authors { margin: 20px 15px; line-height: 1.7; }
+.original-page .ltx_author_before { display: block; }
+.original-page .ltx_abstract { padding: 16px; background: var(--surface-muted); border: 1px solid var(--border); border-radius: 8px; }
+.original-page .ltx_title_abstract { font-weight: bold; }
+.original-page .ltx_item { margin-bottom: 12px; }
+.original-page .ltx_tag_bibitem { float: left; margin-right: 8px; }
+.original-page .ltx_biblist { list-style: none; padding-left: 20px; }
+.original-page .ltx_note_content { font-size: 14px; }
+.original-page .ltx_note_type { display: none; }
+.original-page .ltx_font_bold { font-weight: bold; }
+.original-page .ltx_font_italic { font-style: italic; }
+.original-page .ltx_font_typewriter, .original-page code { font-family: Consolas, monospace; }
+.original-page .ltx_flex_figure, .original-page .ltx_flex_cell { display: block; max-width: 100%; }
+.original-page .original-table { margin: 20px 0; max-width: 100%; overflow-x: auto; }
+.original-page table { border-collapse: collapse; margin: 0 auto; font-size: 16px; line-height: 1.5; }
+.original-page td, .original-page th { padding: 8px 12px; vertical-align: top; }
+.original-page .ltx_tabular td, .original-page .ltx_tabular th,
+.original-page .memberdecls td, .original-page .memname td { border-bottom: 1px solid var(--border); }
+.original-page .ltx_align_center { text-align: center; }
+.original-page .ltx_align_right { text-align: right; }
+.original-page .ltx_align_left { text-align: left; }
+.original-page math { font-size: 1em; }
+.original-page math[display="block"] { display: block; max-width: 100%; overflow-x: auto; padding: 8px 0; }
+.original-page .ltx_equation { min-width: max-content; }
+.original-page pre { margin: 20px 0; padding: 16px; overflow-x: auto; white-space: pre; background: var(--surface-muted); border: 1px solid var(--border); border-radius: 8px; font-size: 15px; line-height: 1.6; }
+.original-page .license-text { white-space: pre-wrap; }
+.original-page .memitem { margin: 20px 0; padding: 16px; border: 1px solid var(--border); border-radius: 8px; }
+.original-page .memproto { overflow-x: auto; }
+.original-page dl { margin: 16px 0; line-height: 1.7; }
+.original-page dd { margin-left: 24px; }
+@media (max-width: 700px) {
+    .original-page article figure { margin-left: 0; margin-right: 0; }
+    .original-page .ltx_biblist { padding-left: 0; }
+    .original-page td, .original-page th { padding: 6px 8px; }
+    .original-page .memitem { padding: 10px; }
+}
+@media print {
+    .original-page .original-table, .original-page math[display="block"] { overflow: visible; }
+    .original-page pre { white-space: pre-wrap; }
+    .original-page figure, .original-page tr { break-inside: avoid; }
+}

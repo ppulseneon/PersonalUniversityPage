@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="BRepCheck_Analyzer Class Reference. Полный текст оригинала на английском языке.">
+    <title>BRepCheck_Analyzer Class Reference — Оригинал</title>
+    <link rel="icon" href="../../images/master.jpg" type="image/jpeg">
+    <link rel="stylesheet" href="../../css/master_style.css">
+    <link rel="stylesheet" href="../../css/scientific_works.css">
+    <link rel="stylesheet" href="../../css/articles.css">
+    <meta name="author" content="Open CASCADE Technology">
+    <link rel="stylesheet" href="../../css/originals.css">
+</head>
+<body id="top">
+    <div id="topblock">
+        <div id="donntu">
+            <a href="http://donntu.ru" target="_blank" rel="noopener noreferrer">ДонНТУ</a>
+            <a href="http://masters.donntu.ru" target="_blank" rel="noopener noreferrer" title="Перейти на портал магистров ДонНТУ">Портал магистров</a>
+        </div>
+    </div>
+
+    <div id="header">
+        <div id="photomag">
+            <a href="../../rudnev_big.jpg"><img src="../../photo.jpg" width="180" height="240" title="Магистр ДонНТУ Руднев Константин Константинович" alt="Магистр ДонНТУ Руднев Константин Константинович"></a>
+        </div>
+        <div id="headertext">
+            <h1 class="hdr">Руднев Константин Константинович</h1>
+            <h3 class="hdr"><a href="http://fisp.iknt.donntu.ru/">Факультет интеллектуальных систем и программирования</a></h3>
+            <h3 class="hdr"><a href="http://kpi.fisp.donntu.ru/">Кафедра программной инженерии им. Л. П. Фельдмана</a></h3>
+            <h3 class="hdr">Направление: 09.04.04 &laquo;Программная инженерия&raquo;<br>Профиль: &laquo;Методы и средства разработки программного обеспечения&raquo;</h3>
+            <h2 class="hdr">Тема магистерской диссертации &laquo;Исследование применения современных нейронных сетей для повышения эффективности систем автоматизированного проектирования&raquo;</h2>
+            <h3 class="hdr">Научный руководитель: кандидат технических наук, доцент <a href="https://donntu.ru/fisp/kpi-?p=grigorev-aleksandr-vladimirovich" target="_blank" rel="noopener noreferrer">Григорьев Александр Владимирович</a></h3>
+        </div>
+    </div>
+
+    <div id="middleblock">
+        <nav id="menu" aria-label="Основная навигация">
+            <a class="button color" href="../../index.htm">О себе</a>
+            <a class="button color" href="../../diss/index.htm">Реферат</a>
+            <a class="button color" href="../index.htm">Научные труды</a>
+            <a class="button color" href="../../ind/index.htm">Индивидуальный раздел</a>
+        </nav>
+
+        <main id="maintext" class="article-page original-page">
+            <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="../index.htm">Научные труды</a> / <a href="../index.htm#translations">Мои переводы</a> / Оригинал</nav>
+            <h1 lang="en">BRepCheck_Analyzer Class Reference</h1>
+            <div class="article-meta"><p><strong>Авторы оригинала:</strong> <span lang="en">Open CASCADE Technology</span></p><p><strong>Источник:</strong> Справочник Open CASCADE Technology 8.0.1. Состояние на 2 ноября 2026 года.</p><p><strong>Лицензия оригинала и условия распространения перевода:</strong> <a href="https://occt3d.com/dev/doc/overview/html/occt_public_license.html" rel="license noopener noreferrer" target="_blank">LGPL 2.1 с дополнительным исключением OCCT</a>. </p><p>Локальная копия полного текста на английском языке. Изменения: оформление и пути ссылок и иллюстраций адаптированы для этого сайта; язык оригинала сохранён.</p></div>
+            <nav class="article-pager" aria-label="Перевод и первоисточники"><a href="../translations/brepcheck.htm">Читать перевод</a><a href="https://occt3d.com/dev/doc/refman/html/class_b_rep_check___analyzer.html" target="_blank" rel="noopener noreferrer">Первоисточник</a></nav>
+            <nav class="article-contents" aria-label="Содержание оригинала"><strong>Содержание оригинала</strong><ol lang="en"><li><a href="#header-pub-methods">Public Member Functions</a></li><li><a href="#header-details">Detailed Description</a></li><li><a href="#header-doc-constructors">Constructor &amp; Destructor Documentation</a></li><li><a href="#original-0-4">◆ BRepCheck_Analyzer()</a></li><li><a href="#header-doc-func-members">Member Function Documentation</a></li><li><a href="#original-0-6">◆ Init()</a></li><li><a href="#original-0-7">◆ IsExactMethod()</a></li><li><a href="#original-0-8">◆ IsParallel()</a></li><li><a href="#original-0-9">◆ IsValid() [1/2]</a></li><li><a href="#original-0-10">◆ IsValid() [2/2]</a></li><li><a href="#original-0-11">◆ Result()</a></li><li><a href="#original-0-12">◆ SetExactMethod()</a></li><li><a href="#original-0-13">◆ SetParallel()</a></li></ol></nav>
+            <article lang="en" aria-label="Полный текст оригинала">
+<p>A framework to check the overall validity of a shape. For a shape to be valid in Open CASCADE, it - or its component subshapes - must respect certain criteria. These criteria are checked by the function IsValid. Once you have determined whether a shape is valid or not, you can diagnose its specific anomalies and correct them using the services of the <a class="el" href="https://occt3d.com/dev/doc/refman/html/class_shape_analysis.html" rel="noopener noreferrer" title="This package is intended to analyze geometrical objects and topological shapes. Analysis domain inclu...">ShapeAnalysis</a>, <a class="el" href="https://occt3d.com/dev/doc/refman/html/class_shape_upgrade.html" rel="noopener noreferrer" title="This package provides tools for splitting and converting shapes by some criteria. It provides modific...">ShapeUpgrade</a>, and <a class="el" href="https://occt3d.com/dev/doc/refman/html/class_shape_fix.html" rel="noopener noreferrer" title="This package provides algorithms for fixing problematic (violating Open CASCADE requirements) shapes....">ShapeFix</a> packages.  
+ <a href="#details">More...</a></p>
+<p><code>#include &lt;BRepCheck_Analyzer.hxx&gt;</code></p>
+<div aria-label="Table or equation" class="original-table" role="region" tabindex="0"><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader" id="header-pub-methods"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:af4975a076af91221eccf57c27050a3ec" id="r_af4975a076af91221eccf57c27050a3ec"><td class="memItemLeft"> </td><td class="memItemRight"><a class="el" href="#af4975a076af91221eccf57c27050a3ec">BRepCheck_Analyzer</a> (const <a class="el" href="https://occt3d.com/dev/doc/refman/html/class_topo_d_s___shape.html" rel="noopener noreferrer">TopoDS_Shape</a> &amp;S, const bool GeomControls=true, const bool theIsParallel=false, const bool theIsExact=false)</td></tr>
+<tr class="memdesc:af4975a076af91221eccf57c27050a3ec"><td class="mdescLeft"> </td><td class="mdescRight">Constructs a shape validation object defined by the shape S. <s> is the shape to control. &lt;GeomControls&gt; If False only topological informaions are checked. The geometricals controls are For a Vertex: BRepCheck_InvalidToleranceValue NYI For an Edge: BRepCheck_InvalidCurveOnClosedSurface, BRepCheck_InvalidCurveOnSurface, BRepCheck_InvalidSameParameterFlag, BRepCheck_InvalidToleranceValue NYI For a face: BRepCheck_UnorientableShape, BRepCheck_IntersectingWires, BRepCheck_InvalidToleranceValue NYI For a wire: BRepCheck_SelfIntersectingWire. </s> <br/></td></tr>
+<tr class="memitem:af232009084e377df3b01d54c9837473c" id="r_af232009084e377df3b01d54c9837473c"><td class="memItemLeft"><a class="el" href="https://occt3d.com/dev/doc/refman/html/_open_gl__glext_8h.html#a46df6112013cf583e82b25cebd5cb499" rel="noopener noreferrer">void</a> </td><td class="memItemRight"><a class="el" href="#af232009084e377df3b01d54c9837473c">Init</a> (const <a class="el" href="https://occt3d.com/dev/doc/refman/html/class_topo_d_s___shape.html" rel="noopener noreferrer">TopoDS_Shape</a> &amp;S, const bool GeomControls=true)</td></tr>
+<tr class="memdesc:af232009084e377df3b01d54c9837473c"><td class="mdescLeft"> </td><td class="mdescRight"><s> is the shape to control. &lt;GeomControls&gt; If False only topological informaions are checked. The geometricals controls are For a Vertex: BRepCheck_InvalidTolerance NYI For an Edge: BRepCheck_InvalidCurveOnClosedSurface, BRepCheck_InvalidCurveOnSurface, BRepCheck_InvalidSameParameterFlag, BRepCheck_InvalidTolerance NYI For a face: BRepCheck_UnorientableShape, BRepCheck_IntersectingWires, BRepCheck_InvalidTolerance NYI For a wire: BRepCheck_SelfIntersectingWire </s> <br/></td></tr>
+<tr class="memitem:afeea6ef7572a947ecdd423842aec3544" id="r_afeea6ef7572a947ecdd423842aec3544"><td class="memItemLeft"><a class="el" href="https://occt3d.com/dev/doc/refman/html/_open_gl__glext_8h.html#a46df6112013cf583e82b25cebd5cb499" rel="noopener noreferrer">void</a> </td><td class="memItemRight"><a class="el" href="#afeea6ef7572a947ecdd423842aec3544">SetExactMethod</a> (const bool theIsExact)</td></tr>
+<tr class="memdesc:afeea6ef7572a947ecdd423842aec3544"><td class="mdescLeft"> </td><td class="mdescRight">Sets method to calculate distance: Calculating in finite number of points (if theIsExact is false, faster, but possible not correct result) or exact calculating by using <a class="el" href="https://occt3d.com/dev/doc/refman/html/class_b_rep_lib___check_curve_on_surface.html" rel="noopener noreferrer" title="Computes the max distance between edge and its 2d representation on the face. This class is not inten...">BRepLib_CheckCurveOnSurface</a> class (if theIsExact is true, slowly, but more correctly). Exact method is used only when edge is SameParameter. Default method is calculating in finite number of points.  <br/></td></tr>
+<tr class="memitem:aa0a359c1a24c638a5852d8bb1dbd5cbf" id="r_aa0a359c1a24c638a5852d8bb1dbd5cbf"><td class="memItemLeft">bool </td><td class="memItemRight"><a class="el" href="#aa0a359c1a24c638a5852d8bb1dbd5cbf">IsExactMethod</a> ()</td></tr>
+<tr class="memdesc:aa0a359c1a24c638a5852d8bb1dbd5cbf"><td class="mdescLeft"> </td><td class="mdescRight">Returns true if exact method selected.  <br/></td></tr>
+<tr class="memitem:a4a218b4b9580e4bc54e5c1c274f47851" id="r_a4a218b4b9580e4bc54e5c1c274f47851"><td class="memItemLeft"><a class="el" href="https://occt3d.com/dev/doc/refman/html/_open_gl__glext_8h.html#a46df6112013cf583e82b25cebd5cb499" rel="noopener noreferrer">void</a> </td><td class="memItemRight"><a class="el" href="#a4a218b4b9580e4bc54e5c1c274f47851">SetParallel</a> (const bool theIsParallel)</td></tr>
+<tr class="memdesc:a4a218b4b9580e4bc54e5c1c274f47851"><td class="mdescLeft"> </td><td class="mdescRight">Sets parallel flag.  <br/></td></tr>
+<tr class="memitem:aa047c5243194703fd809084860fc8495" id="r_aa047c5243194703fd809084860fc8495"><td class="memItemLeft">bool </td><td class="memItemRight"><a class="el" href="#aa047c5243194703fd809084860fc8495">IsParallel</a> ()</td></tr>
+<tr class="memdesc:aa047c5243194703fd809084860fc8495"><td class="mdescLeft"> </td><td class="mdescRight">Returns true if parallel flag is set.  <br/></td></tr>
+<tr class="memitem:a1a64898289c21ccafcef2276c3535acc" id="r_a1a64898289c21ccafcef2276c3535acc"><td class="memItemLeft">bool </td><td class="memItemRight"><a class="el" href="#a1a64898289c21ccafcef2276c3535acc">IsValid</a> (const <a class="el" href="https://occt3d.com/dev/doc/refman/html/class_topo_d_s___shape.html" rel="noopener noreferrer">TopoDS_Shape</a> &amp;S) const</td></tr>
+<tr class="memdesc:a1a64898289c21ccafcef2276c3535acc"><td class="mdescLeft"> </td><td class="mdescRight"><s> is a subshape of the original shape. Returns &lt;STandard_True&gt; if no default has been detected on <s> and any of its subshape. </s></s> <br/></td></tr>
+<tr class="memitem:ad0ce3d5e5c67c05a957e04733db4b350" id="r_ad0ce3d5e5c67c05a957e04733db4b350"><td class="memItemLeft">bool </td><td class="memItemRight"><a class="el" href="#ad0ce3d5e5c67c05a957e04733db4b350">IsValid</a> () const</td></tr>
+<tr class="memdesc:ad0ce3d5e5c67c05a957e04733db4b350"><td class="mdescLeft"> </td><td class="mdescRight">Returns true if no defect is detected on the shape S or any of its subshapes. Returns true if the shape S is valid. This function checks whether a given shape is valid by checking that:  <br/></td></tr>
+<tr class="memitem:ae777d010877f0e04e54506c12361b1d8" id="r_ae777d010877f0e04e54506c12361b1d8"><td class="memItemLeft">const <a class="el" href="https://occt3d.com/dev/doc/refman/html/namespaceocc.html#a81ce2e6346987102b4a463093552712b" rel="noopener noreferrer">occ::handle</a>&lt; <a class="el" href="https://occt3d.com/dev/doc/refman/html/class_b_rep_check___result.html" rel="noopener noreferrer">BRepCheck_Result</a> &gt; &amp; </td><td class="memItemRight"><a class="el" href="#ae777d010877f0e04e54506c12361b1d8">Result</a> (const <a class="el" href="https://occt3d.com/dev/doc/refman/html/class_topo_d_s___shape.html" rel="noopener noreferrer">TopoDS_Shape</a> &amp;theSubS) const</td></tr>
+</table></div>
+<a id="details" name="details"></a><h2 class="groupheader" id="header-details">Detailed Description</h2>
+<div class="textblock"><p>A framework to check the overall validity of a shape. For a shape to be valid in Open CASCADE, it - or its component subshapes - must respect certain criteria. These criteria are checked by the function IsValid. Once you have determined whether a shape is valid or not, you can diagnose its specific anomalies and correct them using the services of the <a class="el" href="https://occt3d.com/dev/doc/refman/html/class_shape_analysis.html" rel="noopener noreferrer" title="This package is intended to analyze geometrical objects and topological shapes. Analysis domain inclu...">ShapeAnalysis</a>, <a class="el" href="https://occt3d.com/dev/doc/refman/html/class_shape_upgrade.html" rel="noopener noreferrer" title="This package provides tools for splitting and converting shapes by some criteria. It provides modific...">ShapeUpgrade</a>, and <a class="el" href="https://occt3d.com/dev/doc/refman/html/class_shape_fix.html" rel="noopener noreferrer" title="This package provides algorithms for fixing problematic (violating Open CASCADE requirements) shapes....">ShapeFix</a> packages. </p>
+</div><a id="doc-constructors" name="doc-constructors"></a><h2 class="groupheader" id="header-doc-constructors">Constructor &amp; Destructor Documentation</h2>
+<a id="af4975a076af91221eccf57c27050a3ec" name="af4975a076af91221eccf57c27050a3ec"></a>
+<h2 class="memtitle" id="original-0-4"><span class="permalink"><a href="#af4975a076af91221eccf57c27050a3ec">◆ </a></span>BRepCheck_Analyzer()</h2>
+<div class="memitem">
+<div class="memproto">
+<div aria-label="Table or equation" class="original-table" role="region" tabindex="0"><table class="mlabels">
+<tr>
+<td class="mlabels-left">
+<table class="memname">
+<tr>
+<td class="memname">BRepCheck_Analyzer::BRepCheck_Analyzer </td>
+<td>(</td>
+<td class="paramtype">const <a class="el" href="https://occt3d.com/dev/doc/refman/html/class_topo_d_s___shape.html" rel="noopener noreferrer">TopoDS_Shape</a> &amp;</td> <td class="paramname"><span class="paramname"><em>S</em></span>, </td>
+</tr>
+<tr>
+<td class="paramkey"></td>
+<td></td>
+<td class="paramtype">const bool</td> <td class="paramname"><span class="paramname"><em>GeomControls</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>, </td>
+</tr>
+<tr>
+<td class="paramkey"></td>
+<td></td>
+<td class="paramtype">const bool</td> <td class="paramname"><span class="paramname"><em>theIsParallel</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>, </td>
+</tr>
+<tr>
+<td class="paramkey"></td>
+<td></td>
+<td class="paramtype">const bool</td> <td class="paramname"><span class="paramname"><em>theIsExact</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span> )</td>
+</tr>
+</table>
+</td>
+<td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span> </td>
+</tr>
+</table></div>
+</div><div class="memdoc">
+<p>Constructs a shape validation object defined by the shape S. <s> is the shape to control. &lt;GeomControls&gt; If False only topological informaions are checked. The geometricals controls are For a Vertex: BRepCheck_InvalidToleranceValue NYI For an Edge: BRepCheck_InvalidCurveOnClosedSurface, BRepCheck_InvalidCurveOnSurface, BRepCheck_InvalidSameParameterFlag, BRepCheck_InvalidToleranceValue NYI For a face: BRepCheck_UnorientableShape, BRepCheck_IntersectingWires, BRepCheck_InvalidToleranceValue NYI For a wire: BRepCheck_SelfIntersectingWire. </s></p>
+</div>
+</div>
+<a id="doc-func-members" name="doc-func-members"></a><h2 class="groupheader" id="header-doc-func-members">Member Function Documentation</h2>
+<a id="af232009084e377df3b01d54c9837473c" name="af232009084e377df3b01d54c9837473c"></a>
+<h2 class="memtitle" id="original-0-6"><span class="permalink"><a href="#af232009084e377df3b01d54c9837473c">◆ </a></span>Init()</h2>
+<div class="memitem">
+<div class="memproto">
+<div aria-label="Table or equation" class="original-table" role="region" tabindex="0"><table class="memname">
+<tr>
+<td class="memname"><a class="el" href="https://occt3d.com/dev/doc/refman/html/_open_gl__glext_8h.html#a46df6112013cf583e82b25cebd5cb499" rel="noopener noreferrer">void</a> BRepCheck_Analyzer::Init </td>
+<td>(</td>
+<td class="paramtype">const <a class="el" href="https://occt3d.com/dev/doc/refman/html/class_topo_d_s___shape.html" rel="noopener noreferrer">TopoDS_Shape</a> &amp;</td> <td class="paramname"><span class="paramname"><em>S</em></span>, </td>
+</tr>
+<tr>
+<td class="paramkey"></td>
+<td></td>
+<td class="paramtype">const bool</td> <td class="paramname"><span class="paramname"><em>GeomControls</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span> )</td>
+</tr>
+</table></div>
+</div><div class="memdoc">
+<p><s> is the shape to control. &lt;GeomControls&gt; If False only topological informaions are checked. The geometricals controls are For a Vertex: BRepCheck_InvalidTolerance NYI For an Edge: BRepCheck_InvalidCurveOnClosedSurface, BRepCheck_InvalidCurveOnSurface, BRepCheck_InvalidSameParameterFlag, BRepCheck_InvalidTolerance NYI For a face: BRepCheck_UnorientableShape, BRepCheck_IntersectingWires, BRepCheck_InvalidTolerance NYI For a wire: BRepCheck_SelfIntersectingWire </s></p>
+</div>
+</div>
+<a id="aa0a359c1a24c638a5852d8bb1dbd5cbf" name="aa0a359c1a24c638a5852d8bb1dbd5cbf"></a>
+<h2 class="memtitle" id="original-0-7"><span class="permalink"><a href="#aa0a359c1a24c638a5852d8bb1dbd5cbf">◆ </a></span>IsExactMethod()</h2>
+<div class="memitem">
+<div class="memproto">
+<div aria-label="Table or equation" class="original-table" role="region" tabindex="0"><table class="mlabels">
+<tr>
+<td class="mlabels-left">
+<table class="memname">
+<tr>
+<td class="memname">bool BRepCheck_Analyzer::IsExactMethod </td>
+<td>(</td>
+<td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+<td></td>
+</tr>
+</table>
+</td>
+<td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span> </td>
+</tr>
+</table></div>
+</div><div class="memdoc">
+<p>Returns true if exact method selected. </p>
+</div>
+</div>
+<a id="aa047c5243194703fd809084860fc8495" name="aa047c5243194703fd809084860fc8495"></a>
+<h2 class="memtitle" id="original-0-8"><span class="permalink"><a href="#aa047c5243194703fd809084860fc8495">◆ </a></span>IsParallel()</h2>
+<div class="memitem">
+<div class="memproto">
+<div aria-label="Table or equation" class="original-table" role="region" tabindex="0"><table class="mlabels">
+<tr>
+<td class="mlabels-left">
+<table class="memname">
+<tr>
+<td class="memname">bool BRepCheck_Analyzer::IsParallel </td>
+<td>(</td>
+<td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+<td></td>
+</tr>
+</table>
+</td>
+<td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span> </td>
+</tr>
+</table></div>
+</div><div class="memdoc">
+<p>Returns true if parallel flag is set. </p>
+</div>
+</div>
+<a id="ad0ce3d5e5c67c05a957e04733db4b350" name="ad0ce3d5e5c67c05a957e04733db4b350"></a>
+<h2 class="memtitle" id="original-0-9"><span class="permalink"><a href="#ad0ce3d5e5c67c05a957e04733db4b350">◆ </a></span>IsValid() <span class="overload">[1/2]</span></h2>
+<div class="memitem">
+<div class="memproto">
+<div aria-label="Table or equation" class="original-table" role="region" tabindex="0"><table class="mlabels">
+<tr>
+<td class="mlabels-left">
+<table class="memname">
+<tr>
+<td class="memname">bool BRepCheck_Analyzer::IsValid </td>
+<td>(</td>
+<td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+<td> const</td>
+</tr>
+</table>
+</td>
+<td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span> </td>
+</tr>
+</table></div>
+</div><div class="memdoc">
+<p>Returns true if no defect is detected on the shape S or any of its subshapes. Returns true if the shape S is valid. This function checks whether a given shape is valid by checking that: </p>
+<ul>
+<li>the topology is correct</li>
+<li>parameterization of edges in particular is correct. For the topology to be correct, the following conditions must be satisfied:</li>
+<li>edges should have at least two vertices if they are not degenerate edges. The vertices should be within the range of the bounding edges at the tolerance specified in the vertex,</li>
+<li>edges should share at least one face. The representation of the edges should be within the tolerance criterion assigned to them.</li>
+<li>wires defining a face should not self-intersect and should be closed,</li>
+<li>there should be one wire which contains all other wires inside a face,</li>
+<li>wires should be correctly oriented with respect to each of the edges,</li>
+<li>faces should be correctly oriented, in particular with respect to adjacent faces if these faces define a solid,</li>
+<li>shells defining a solid should be closed. There should be one enclosing shell if the shape is a solid; To check parameterization of edge, there are 2 approaches depending on the edge?s contextual situation.</li>
+<li>if the edge is either single, or it is in the context of a wire or a compound, its parameterization is defined by the parameterization of its 3D curve and is considered as valid.</li>
+<li>If the edge is in the context of a face, it should have SameParameter and SameRange flags set to true. To check these flags, you should call the function <a class="el" href="https://occt3d.com/dev/doc/refman/html/class_b_rep___tool.html#ab371a355346a76e4e6bcbc53e5331d46" rel="noopener noreferrer" title="Returns the SameParameter flag for the edge.">BRep_Tool::SameParameter</a> and <a class="el" href="https://occt3d.com/dev/doc/refman/html/class_b_rep___tool.html#a793cb95d9c48c8e3fd084c238fb9f782" rel="noopener noreferrer" title="Returns the SameRange flag for the edge.">BRep_Tool::SameRange</a> for an edge. If at least one of these flags is set to false, the edge is considered as invalid without any additional check. If the edge is contained by a face, and it has SameParameter and SameRange flags set to true, IsValid checks whether representation of the edge on face, in context of which the edge is considered, has the same parameterization up to the tolerance value coded on the edge. For a given parameter t on the edge having C as a 3D curve and one PCurve P on a surface S (base surface of the reference face), this checks that |C(t) - S(P(t))| is less than or equal to tolerance, where tolerance is the tolerance value coded on the edge. </li>
+</ul>
+</div>
+</div>
+<a id="a1a64898289c21ccafcef2276c3535acc" name="a1a64898289c21ccafcef2276c3535acc"></a>
+<h2 class="memtitle" id="original-0-10"><span class="permalink"><a href="#a1a64898289c21ccafcef2276c3535acc">◆ </a></span>IsValid() <span class="overload">[2/2]</span></h2>
+<div class="memitem">
+<div class="memproto">
+<div aria-label="Table or equation" class="original-table" role="region" tabindex="0"><table class="memname">
+<tr>
+<td class="memname">bool BRepCheck_Analyzer::IsValid </td>
+<td>(</td>
+<td class="paramtype">const <a class="el" href="https://occt3d.com/dev/doc/refman/html/class_topo_d_s___shape.html" rel="noopener noreferrer">TopoDS_Shape</a> &amp;</td> <td class="paramname"><span class="paramname"><em>S</em></span></td><td>)</td>
+<td> const</td>
+</tr>
+</table></div>
+</div><div class="memdoc">
+<p><s> is a subshape of the original shape. Returns &lt;STandard_True&gt; if no default has been detected on <s> and any of its subshape. </s></s></p>
+</div>
+</div>
+<a id="ae777d010877f0e04e54506c12361b1d8" name="ae777d010877f0e04e54506c12361b1d8"></a>
+<h2 class="memtitle" id="original-0-11"><span class="permalink"><a href="#ae777d010877f0e04e54506c12361b1d8">◆ </a></span>Result()</h2>
+<div class="memitem">
+<div class="memproto">
+<div aria-label="Table or equation" class="original-table" role="region" tabindex="0"><table class="mlabels">
+<tr>
+<td class="mlabels-left">
+<table class="memname">
+<tr>
+<td class="memname">const <a class="el" href="https://occt3d.com/dev/doc/refman/html/namespaceocc.html#a81ce2e6346987102b4a463093552712b" rel="noopener noreferrer">occ::handle</a>&lt; <a class="el" href="https://occt3d.com/dev/doc/refman/html/class_b_rep_check___result.html" rel="noopener noreferrer">BRepCheck_Result</a> &gt; &amp; BRepCheck_Analyzer::Result </td>
+<td>(</td>
+<td class="paramtype">const <a class="el" href="https://occt3d.com/dev/doc/refman/html/class_topo_d_s___shape.html" rel="noopener noreferrer">TopoDS_Shape</a> &amp;</td> <td class="paramname"><span class="paramname"><em>theSubS</em></span></td><td>)</td>
+<td> const</td>
+</tr>
+</table>
+</td>
+<td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span> </td>
+</tr>
+</table></div>
+</div><div class="memdoc">
+</div>
+</div>
+<a id="afeea6ef7572a947ecdd423842aec3544" name="afeea6ef7572a947ecdd423842aec3544"></a>
+<h2 class="memtitle" id="original-0-12"><span class="permalink"><a href="#afeea6ef7572a947ecdd423842aec3544">◆ </a></span>SetExactMethod()</h2>
+<div class="memitem">
+<div class="memproto">
+<div aria-label="Table or equation" class="original-table" role="region" tabindex="0"><table class="mlabels">
+<tr>
+<td class="mlabels-left">
+<table class="memname">
+<tr>
+<td class="memname"><a class="el" href="https://occt3d.com/dev/doc/refman/html/_open_gl__glext_8h.html#a46df6112013cf583e82b25cebd5cb499" rel="noopener noreferrer">void</a> BRepCheck_Analyzer::SetExactMethod </td>
+<td>(</td>
+<td class="paramtype">const bool</td> <td class="paramname"><span class="paramname"><em>theIsExact</em></span></td><td>)</td>
+<td></td>
+</tr>
+</table>
+</td>
+<td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span> </td>
+</tr>
+</table></div>
+</div><div class="memdoc">
+<p>Sets method to calculate distance: Calculating in finite number of points (if theIsExact is false, faster, but possible not correct result) or exact calculating by using <a class="el" href="https://occt3d.com/dev/doc/refman/html/class_b_rep_lib___check_curve_on_surface.html" rel="noopener noreferrer" title="Computes the max distance between edge and its 2d representation on the face. This class is not inten...">BRepLib_CheckCurveOnSurface</a> class (if theIsExact is true, slowly, but more correctly). Exact method is used only when edge is SameParameter. Default method is calculating in finite number of points. </p>
+</div>
+</div>
+<a id="a4a218b4b9580e4bc54e5c1c274f47851" name="a4a218b4b9580e4bc54e5c1c274f47851"></a>
+<h2 class="memtitle" id="original-0-13"><span class="permalink"><a href="#a4a218b4b9580e4bc54e5c1c274f47851">◆ </a></span>SetParallel()</h2>
+<div class="memitem">
+<div class="memproto">
+<div aria-label="Table or equation" class="original-table" role="region" tabindex="0"><table class="mlabels">
+<tr>
+<td class="mlabels-left">
+<table class="memname">
+<tr>
+<td class="memname"><a class="el" href="https://occt3d.com/dev/doc/refman/html/_open_gl__glext_8h.html#a46df6112013cf583e82b25cebd5cb499" rel="noopener noreferrer">void</a> BRepCheck_Analyzer::SetParallel </td>
+<td>(</td>
+<td class="paramtype">const bool</td> <td class="paramname"><span class="paramname"><em>theIsParallel</em></span></td><td>)</td>
+<td></td>
+</tr>
+</table>
+</td>
+<td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span> </td>
+</tr>
+</table></div>
+</div><div class="memdoc">
+<p>Sets parallel flag. </p>
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li><a class="el" href="https://occt3d.com/dev/doc/refman/html/_b_rep_check___analyzer_8hxx.html" rel="noopener noreferrer">BRepCheck_Analyzer.hxx</a></li>
+</ul>
+</article>
+            <nav class="article-pager" aria-label="Навигация по оригиналам"><a href="../translations/brepcheck.htm">Читать перевод</a><a href="../index.htm#translation-brepcheck">К списку научных трудов</a><a href="pycatia.html" rel="prev">Предыдущий оригинал</a></nav>
+        </main>
+    </div>
+    <nav id="menub" aria-label="Навигация внизу страницы">
+        <a class="mitemb" href="../../index.htm">О себе</a>
+        <a class="mitemb" href="../../diss/index.htm">Реферат</a>
+        <a class="mitemb" href="../index.htm#translations">Мои переводы</a>
+        <a class="mitemb" href="../../ind/index.htm">Индивидуальный раздел</a>
+    </nav>
+</body>
+</html>

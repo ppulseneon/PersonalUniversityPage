@@ -385,7 +385,7 @@ def main():
         # Change only this publication's entry, preserving unrelated source HTML.
         old_li = re.search(r'<li id="'+re.escape(slug)+r'">.*?</li>', original, re.S).group(0)
         new_li = re.sub(r'<h3><a [^>]+>', f'<h3><a href="articles/{slug}.html">', old_li)
-        links = (f'                    <p class="publication-links"><a href="articles/{slug}.html">Читать статью (HTML)</a></p>\n                ')
+        links = (f'                    <p class="publication-links"><a href="articles/{slug}.html">Читать статью</a></p>\n                ')
         if 'class="publication-links"' in new_li:
             new_li = re.sub(r'\s*<p class="publication-links">.*?</p>\s*', "\n" + links, new_li, flags=re.S)
         else:
